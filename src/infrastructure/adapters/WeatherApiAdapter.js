@@ -125,7 +125,7 @@ class WeatherApiAdapter extends WeatherRepository {
   }
 
   formatForecastData(data) {
-    const hourlyForecast = data.list.map(item => this.formatHourlyForecastItem(item));
+    const hourlyForecast = data.list.map(item => this.formatHourlyForecastItem(item, data.city.timezone));
     
     // Agrupar por días para resumen diario
     const dailyForecast = {};
@@ -181,9 +181,14 @@ class WeatherApiAdapter extends WeatherRepository {
     };
   }
 
-  formatHourlyForecastItem(item) {
+  // OpenWeatherMap da las horas en UTC; se convierten a la hora local de la ciudad
+  toLocalDateTime(timestamp, utcOffsetSeconds = 0) {
+    return new Date((timestamp + utcOffsetSeconds) * 1000).toISOString().slice(0, 19).replace('T', ' ');
+  }
+
+  formatHourlyForecastItem(item, utcOffsetSeconds = 0) {
     return {
-      dateTime: item.dt_txt,
+      dateTime: this.toLocalDateTime(item.dt, utcOffsetSeconds),
       timestamp: item.dt,
       temperature: Math.round(item.main.temp),
       feelsLike: Math.round(item.main.feels_like),
