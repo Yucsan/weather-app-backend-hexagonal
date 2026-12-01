@@ -1,5 +1,7 @@
 # Weather App - Arquitectura Hexagonal
 
+[English version](README.en.md)
+
 Aplicación del clima implementada con **Arquitectura Hexagonal** como proyecto de aprendizaje.
 
 ## Migración: Arquitectura Clásica → Hexagonal
