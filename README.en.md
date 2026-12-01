@@ -1,17 +1,17 @@
-# Weather App: Hexagonal Architecture
+# Weather App: Hexagonal Architecture Backend
 
 [Versión en español](README.md)
 
-Weather app backend implemented with **Hexagonal Architecture** as a learning project. This repository contains the backend; the Angular frontend is in [Angular_tiempo_Almeria](https://github.com/Yucsan/Angular_tiempo_Almeria/tree/main/frontend) and works with this backend unchanged.
+Weather app backend implemented with **Hexagonal Architecture** as a learning project. This repository contains the backend; the Angular frontend is in [weather-app-angular](https://github.com/Yucsan/weather-app-angular/tree/main/frontend) and works with this backend unchanged.
 
 ## Migration: layered → hexagonal
 
 **Original version (layered architecture):**
-- Backend: [Angular_tiempo_Almeria/backend](https://github.com/Yucsan/Angular_tiempo_Almeria/blob/main/backend/server.js)
-- Frontend: [Angular_tiempo_Almeria/frontend](https://github.com/Yucsan/Angular_tiempo_Almeria/tree/main/frontend)
+- Backend: [weather-app-angular/backend](https://github.com/Yucsan/weather-app-angular/blob/main/backend/server.js)
+- Frontend: [weather-app-angular/frontend](https://github.com/Yucsan/weather-app-angular/tree/main/frontend)
 
 **Hexagonal version (this project):**
-- Backend: [WeatherController.js](https://github.com/Yucsan/Hexagonal-n1/blob/main/src/interfaces/controllers/WeatherController.js)
+- Backend: [WeatherController.js](https://github.com/Yucsan/weather-app-backend-hexagonal/blob/main/src/interfaces/controllers/WeatherController.js)
 
 The weather provider also changed: the original uses WeatherAPI.com and this version uses OpenWeatherMap.
 
@@ -47,8 +47,8 @@ src/
 - OpenWeatherMap API key
 
 ```bash
-git clone https://github.com/Yucsan/Hexagonal-n1.git
-cd Hexagonal-n1
+git clone https://github.com/Yucsan/weather-app-backend-hexagonal.git
+cd weather-app-backend-hexagonal
 npm install
 ```
 
@@ -66,13 +66,13 @@ npm run dev      # run it with nodemon
 To use the frontend, in another terminal (it calls `http://localhost:3000/api`; it needs a Node.js version supported by Angular 20):
 
 ```bash
-git clone https://github.com/Yucsan/Angular_tiempo_Almeria.git
-cd Angular_tiempo_Almeria/frontend
+git clone https://github.com/Yucsan/weather-app-angular.git
+cd weather-app-angular/frontend
 npm install
 npm start        # app at http://localhost:4200
 ```
 
-Do not run the Angular_tiempo_Almeria backend at the same time: both use port 3000.
+Do not run the weather-app-angular backend at the same time: both use port 3000.
 
 There are no automated tests yet.
 

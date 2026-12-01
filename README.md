@@ -1,4 +1,4 @@
-# Weather App - Arquitectura Hexagonal
+# Weather App: backend con arquitectura hexagonal
 
 [English version](README.en.md)
 
@@ -9,12 +9,12 @@ Aplicación del clima implementada con **Arquitectura Hexagonal** como proyecto 
 ### Repositorios de Referencia
 
 **Versión Original (Arquitectura en Capas):**
-- Backend: [Angular_tiempo_Almeria/backend](https://github.com/Yucsan/Angular_tiempo_Almeria/blob/main/backend/server.js)
-- Frontend: [Angular_tiempo_Almeria/frontend](https://github.com/Yucsan/Angular_tiempo_Almeria/tree/main/frontend)
+- Backend: [weather-app-angular/backend](https://github.com/Yucsan/weather-app-angular/blob/main/backend/server.js)
+- Frontend: [weather-app-angular/frontend](https://github.com/Yucsan/weather-app-angular/tree/main/frontend)
 
 **Versión Hexagonal (este proyecto):**
-- Backend: [Hexagonal-n1](https://github.com/Yucsan/Hexagonal-n1/blob/main/src/interfaces/controllers/WeatherController.js)
-- Frontend: el mismo de [Angular_tiempo_Almeria/frontend](https://github.com/Yucsan/Angular_tiempo_Almeria/tree/main/frontend), en su propio repositorio. Llama a `http://localhost:3000/api`, así que funciona con este backend sin cambios
+- Backend: [weather-app-backend-hexagonal](https://github.com/Yucsan/weather-app-backend-hexagonal/blob/main/src/interfaces/controllers/WeatherController.js)
+- Frontend: el mismo de [weather-app-angular/frontend](https://github.com/Yucsan/weather-app-angular/tree/main/frontend), en su propio repositorio. Llama a `http://localhost:3000/api`, así que funciona con este backend sin cambios
 
 También cambia el proveedor de datos: la versión original usa WeatherAPI.com y esta usa OpenWeatherMap.
 
@@ -43,7 +43,7 @@ src/
         └── WeatherController.js
 ```
 
-### Frontend (en [Angular_tiempo_Almeria](https://github.com/Yucsan/Angular_tiempo_Almeria/tree/main/frontend))
+### Frontend (en [weather-app-angular](https://github.com/Yucsan/weather-app-angular/tree/main/frontend))
 ```
 frontend/
 ├── public/                  # Recursos estáticos
@@ -70,8 +70,8 @@ frontend/
 
 ### Backend (este repositorio)
 ```bash
-git clone https://github.com/Yucsan/Hexagonal-n1.git
-cd Hexagonal-n1
+git clone https://github.com/Yucsan/weather-app-backend-hexagonal.git
+cd weather-app-backend-hexagonal
 npm install
 ```
 
@@ -87,13 +87,13 @@ npm start        # Servidor en http://localhost:3000
 
 ### Frontend (en otra terminal)
 ```bash
-git clone https://github.com/Yucsan/Angular_tiempo_Almeria.git
-cd Angular_tiempo_Almeria/frontend
+git clone https://github.com/Yucsan/weather-app-angular.git
+cd weather-app-angular/frontend
 npm install
 npm start        # Aplicación en http://localhost:4200
 ```
 
-No arranques a la vez el backend de Angular_tiempo_Almeria: los dos usan el puerto 3000.
+No arranques a la vez el backend de weather-app-angular: los dos usan el puerto 3000.
 
 ## Diferencias: Clásica vs Hexagonal
 
