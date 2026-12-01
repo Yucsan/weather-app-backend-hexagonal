@@ -2,7 +2,7 @@
 
 [Versión en español](README.md)
 
-Weather app backend implemented with **Hexagonal Architecture** as a learning project. This repository contains the backend; the Angular frontend is in the original project.
+Weather app backend implemented with **Hexagonal Architecture** as a learning project. This repository contains the backend; the Angular frontend is in [Angular_tiempo_Almeria](https://github.com/Yucsan/Angular_tiempo_Almeria/tree/main/frontend) and works with this backend unchanged.
 
 ## Migration: layered → hexagonal
 
@@ -63,6 +63,17 @@ npm start        # run the server
 npm run dev      # run it with nodemon
 ```
 
+To use the frontend, in another terminal (it calls `http://localhost:3000/api`; it needs a Node.js version supported by Angular 20):
+
+```bash
+git clone https://github.com/Yucsan/Angular_tiempo_Almeria.git
+cd Angular_tiempo_Almeria/frontend
+npm install
+npm start        # app at http://localhost:4200
+```
+
+Do not run the Angular_tiempo_Almeria backend at the same time: both use port 3000.
+
 There are no automated tests yet.
 
 ## Differences: layered vs hexagonal
@@ -109,8 +120,8 @@ The current weather goes through its use case. The forecast endpoints still call
 ```
 GET /api/weather/:city                # Current weather by city
 GET /api/weather/coords/:lat/:lon     # Current weather by coordinates
-GET /api/forecast/:city               # Forecast by city
-GET /api/forecast/coords/:lat/:lon    # Forecast by coordinates
+GET /api/forecast/:city               # Forecast by city (every 3 hours)
+GET /api/forecast/coords/:lat/:lon    # Forecast by coordinates (every 3 hours)
 GET /api/test                         # Test endpoint
 GET /api/debug/test-api               # Checks the connection to OpenWeatherMap
 GET /api/saludo                       # Greeting
